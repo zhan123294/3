@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>母亲节表彰通知</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+
+    font-family:"Microsoft YaHei";
+}
+
+/* 卡片 */
+
+.card{
+    width:80%;
+    max-width:700px;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+
+    animation:float 3s ease-in-out infinite;
+
+    z-index:2;
+}
+
+/* 标题 */
+
+h1{
+    color:#ff4d6d;
+    font-size:42px;
+    margin-bottom:25px;
+}
+
+/* 正文 */
+
+p{
+    font-size:20px;
+    color:#555;
+    line-height:1.9;
+}
+
+/* 按钮 */
+
+button{
+
+    margin-top:30px;
+
+    padding:14px 35px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#ff4d6d;
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* 漂浮动画 */
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+/* 爱心 */
+
+.heart{
+
+    position:absolute;
+
+    top:-20px;
+
+    color:red;
+
+    animation:fall linear infinite;
+
+    z-index:1;
+}
+
+/* 爱心下落 */
+
+@keyframes fall{
+
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>表彰通知 ❤️</h1>
+
+    <p>
+
+        《关于优秀母亲长期任职的表彰通知》<br><br>
+
+        经本人二十余年亲身体验与长期考察，现确认：<br><br>
+
+        您在“做饭”“操心”“嘴硬心软”“无限包容”等岗位表现突出，<br>
+        连续多年无休工作，特授予：<br><br>
+
+        <strong style="color:#ff4d6d;font-size:24px;">
+        “世界级最佳妈妈”称号
+        </strong><br><br>
+
+        并决定：<br><br>
+
+        未来继续由我负责气你，<br>
+        但也负责爱你、陪你、给你买东西。<br><br>
+
+        母亲节快乐 ❤️
+
+    </p>
+
+    <button onclick="showMessage()">
+        领取表彰
+    </button>
+
+</div>
+
+<script>
+
+/* 点击按钮 */
+
+function showMessage(){
+
+    alert("恭喜您获得：世界级最佳妈妈称号 ❤️");
+}
+
+/* 创建爱心 */
+
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML="❤";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=Math.random()*20+10+"px";
+
+    heart.style.animationDuration=Math.random()*3+2+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },5000);
+}
+
+/* 持续生成爱心 */
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
